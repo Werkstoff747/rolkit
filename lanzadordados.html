@@ -464,7 +464,7 @@
             color: var(--primary-text);
         }
 
-        /* BARRA DE DADOS SUELTOS RÁPIDOS (para daño / extra en cualquier sistema) */
+        /* BARRA DE DADOS SUELTOS RÁPIDOS */
         .quick-damage-bar {
             margin-top: 14px;
             padding-top: 12px;
@@ -979,7 +979,7 @@
                             <option value="generic">Genérico / Dados Libres</option>
                             <option value="d20_asc">D20 Ascendente (estilo D&amp;D / Pathfinder)</option>
                             <option value="dragonbane">D20 al Revés / Roll-under (Dragonbane)</option>
-                            <option value="brp">BRP (Call of Cthulhu / Aquelarre)</option>
+                            <option value="brp">BRP (Call of Cthulhu, Delta Green)</option>
                             <option value="hitos">HITOS (3d10 → dado del medio)</option>
                             <option value="savage">Savage Worlds (Rasgo + Comodín explosivos)</option>
                             <option value="yze">Year Zero Engine (Vaesen / Nd6)</option>
@@ -1015,9 +1015,9 @@
                             </div>
                         </div>
                         <div class="quick-chips">
-                            <button type="button" class="preset-chip" onclick="aplicarPresetGenerico(6, 2, 0, 8, 'Ratas en las Paredes')">2d6 ≥ 8 (Ratas)</button>
-                            <button type="button" class="preset-chip" onclick="aplicarPresetGenerico(6, 3, 0, '', '')">3d6</button>
-                            <button type="button" class="preset-chip" onclick="aplicarPresetGenerico(100, 1, 0, '', '')">1d100</button>
+                            <button type="button" class="preset-chip" onclick="aplicarPresetGenerico(6, 2, 0, '')">2d6</button>
+                            <button type="button" class="preset-chip" onclick="aplicarPresetGenerico(6, 3, 0, '')">3d6</button>
+                            <button type="button" class="preset-chip" onclick="aplicarPresetGenerico(100, 1, 0, '')">1d100</button>
                         </div>
                     </div>
 
@@ -1069,6 +1069,23 @@
 
                     <!-- 4. BRP -->
                     <div id="block-brp" class="system-block hidden-block">
+                        <div class="input-group" style="margin-bottom: 10px;">
+                            <label>Regla de Crítico / Pifia:</label>
+                            <div class="brp-mode-checks" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
+                                <label class="dice-type-btn active" style="cursor: pointer; font-size: 0.78rem;">
+                                    <input type="radio" name="brpSubSystem" value="standard" checked onchange="actualizarRadioBRP(this)" style="display:none;">
+                                    Estándar
+                                </label>
+                                <label class="dice-type-btn" style="cursor: pointer; font-size: 0.78rem;">
+                                    <input type="radio" name="brpSubSystem" value="coc" onchange="actualizarRadioBRP(this)" style="display:none;">
+                                    CoC
+                                </label>
+                                <label class="dice-type-btn" style="cursor: pointer; font-size: 0.78rem;">
+                                    <input type="radio" name="brpSubSystem" value="dg" onchange="actualizarRadioBRP(this)" style="display:none;">
+                                    DG
+                                </label>
+                            </div>
+                        </div>
                         <div class="inputs-row-2" style="margin-bottom: 10px;">
                             <div class="input-group">
                                 <label for="brpSkill">% Habilidad Base:</label>
@@ -1157,8 +1174,8 @@
                             <div class="input-group">
                                 <label for="yzeStressLock">Bloquear 1s al Forzar:</label>
                                 <select id="yzeStressLock">
-                                    <option value="true">Sí (estrés / bloqueados)</option>
                                     <option value="false">No (solo conservar 6s)</option>
+                                    <option value="true">Sí (bloquear 1s al forzar)</option>
                                 </select>
                             </div>
                         </div>
@@ -1219,10 +1236,10 @@
             <div class="info-card">
                 <div class="section-heading">Resumen de Mecánicas</div>
                 <div class="info-list">
-                    <div><strong>Genérico:</strong> Cualquier poliedro <code>d4–d100</code> con suma, modificador y objetivo opcional (incluye acceso rápido <code>2d6 ≥ 8</code> para <em>Ratas en las Paredes</em>).</div>
+                    <div><strong>Genérico:</strong> Cualquier poliedro <code>d4–d100</code> con suma, modificador y objetivo opcional.</div>
                     <div><strong>HITOS:</strong> Tira <code>3d10</code>, elige el dado <strong>intermedio</strong> y suma Atributo + Habilidad + Modificador.</div>
                     <div><strong>Savage Worlds:</strong> Rasgo + Comodín <code>d6</code> con dados que <strong>explotan</strong> al sacar su máximo; cada 4 puntos sobre el objetivo suma un <strong>Aumento</strong>.</div>
-                    <div><strong>BRP / Dragonbane:</strong> Tirada por debajo (<code>≤</code>). BRP incluye ajustes rápidos de <code>±20%</code>/<code>±40%</code> y grados Normal, Difícil y Extremo.</div>
+                    <div><strong>BRP / Dragonbane:</strong> Tirada por debajo (<code>≤</code>). BRP admite <strong>Estándar</strong>, <strong>CoC</strong> y <strong>DG</strong> (críticos en <code>01</code> y dobles <code>≤</code> habilidad; pifias en <code>100</code> y dobles <code>&gt;</code> habilidad).</div>
                     <div><strong>YZE y 2d20:</strong> Conteo de éxitos por dado (con botón <strong>⚡ Push</strong> en YZE y críticos de 2 éxitos en 2d20).</div>
                 </div>
             </div>
@@ -1457,11 +1474,18 @@
         document.getElementById('brpMod').value = val;
     };
 
+    window.actualizarRadioBRP = function(radioEl) {
+        document.querySelectorAll('.brp-mode-checks label').forEach(lbl => lbl.classList.remove('active'));
+        if (radioEl && radioEl.parentElement) {
+            radioEl.parentElement.classList.add('active');
+        }
+    };
+
     const SYSTEM_DESCRIPTIONS = {
-        generic: '<strong>Genérico:</strong> Tira cualquier dado o reserva y suma modificadores. Incluye atajo <code>2d6 ≥ 8</code> para <em>Ratas en las Paredes</em>.',
+        generic: '<strong>Genérico:</strong> Tira cualquier dado o reserva y suma modificadores.',
         d20_asc: '<strong>D20 Ascendente:</strong> 1d20 + mod vs CD (<code>≥</code>). Ventaja = mayor de 2d20; Desventaja = menor. 20 nat = crítico, 1 nat = pifia.',
         dragonbane: '<strong>Dragonbane:</strong> 1d20 vs objetivo (<code>≤</code>). <code>1</code> = Dragón (crítico), <code>20</code> = Demonio (pifia). Bono = menor; Perdición = mayor.',
-        brp: '<strong>BRP:</strong> 1d100 vs % habilidad efectiva (<code>≤</code>). Normal, Difícil (<code>≤ hab/2</code>) y Extremo (<code>≤ hab/5</code>).',
+        brp: '<strong>BRP:</strong> 1d100 vs % habilidad efectiva (<code>≤</code>). Estándar y CoC evalúan Normal, Difícil (<code>≤ hab/2</code>) y Extremo (<code>≤ hab/5</code>); DG aplica críticos en <code>01</code> y dobles <code>≤</code> habilidad, y pifias en <code>100</code> y dobles <code>&gt;</code> habilidad.',
         hitos: '<strong>HITOS:</strong> Tira <code>3d10</code>, toma el valor <strong>del medio</strong> y suma Atributo + Habilidad + Modificador vs Dificultad (<code>≥</code>).',
         savage: '<strong>Savage Worlds:</strong> Dado de Rasgo + Comodín (d6) con <strong>explosión</strong> al sacar el máximo. Toma el mayor + mod vs Objetivo (4) y calcula Aumentos.',
         yze: '<strong>Year Zero Engine:</strong> Reserva de Nd6; cada <code>6</code> = 1 éxito (extras = proezas). Usa <strong>⚡ Push</strong> en la sala para forzar los dados restantes.',
@@ -1542,10 +1566,6 @@
             const exprTexto = `${count}d${sides}${modStr}${etiquetaSuffix}`;
 
             let resumenHTML = `<strong>Total: ${total}</strong> <span style="color: var(--text-secondary);">(${rolls.map(r => r.val).join(' + ')}${modStr})</span>`;
-            if (sides === 6 && count === 2) {
-                if (rolls[0].val === 6 && rolls[1].val === 6) resumenHTML += ` <strong style="color: var(--accent);">★ Doble 6 (Crítico)</strong>`;
-                else if (rolls[0].val === 1 && rolls[1].val === 1) resumenHTML += ` <strong style="color: #c96a65;">✖ Doble 1 (Pifia)</strong>`;
-            }
             if (target > 0) {
                 resumenHTML += total >= target
                     ? `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito (${total} ≥ ${target})</span>`
@@ -1636,12 +1656,13 @@
             return { system, sides: 20, count: 1, advMode, targetValue: target, label, exprTexto, rolls, resumenHTML, canPush: false };
         }
 
-        // 4. BRP
+        // 4. BRP (Estándar / CoC / Delta Green)
         if (system === 'brp') {
             const baseSkill = parseInt(payload.brpSkill, 10) || 0;
             const modPct = parseInt(payload.brpMod, 10) || 0;
             const effectiveSkill = Math.max(1, baseSkill + modPct);
             const advMode = payload.advMode || 'none';
+            const subSystem = payload.brpSubSystem || 'standard';
             const units = tirarUnidad();
 
             let tensRolls = [];
@@ -1660,35 +1681,85 @@
 
             const chosenTens = tensRolls.find(t => t.state !== 'dropped').numVal;
             const finalRoll = construirPorcentajeBRP(chosenTens, units);
-            const rolls = [
-                ...tensRolls,
-                { val: units, tag: 'und', state: finalRoll === 1 ? 'max' : (finalRoll === 100 ? 'min' : 'normal') }
-            ];
+            const displayRoll = finalRoll === 100 ? '100' : String(finalRoll).padStart(2, '0');
+            const isDouble = (finalRoll >= 11 && finalRoll <= 99 && finalRoll % 11 === 0);
 
             const modStr = modPct > 0 ? ` +${modPct}%` : (modPct < 0 ? ` ${modPct}%` : '');
             const modeStr = advMode === 'advantage' ? ' [Bono]' :
                             advMode === 'disadvantage' ? ' [Penalización]' : '';
-            const exprTexto = `BRP 1d100 vs ${effectiveSkill}%${modStr ? ` (base ${baseSkill}%${modStr})` : ''}${modeStr}${etiquetaSuffix}`;
 
-            const displayRoll = finalRoll === 100 ? '100' : String(finalRoll).padStart(2, '0');
-            let resumenHTML = `<strong>Tirada BRP: ${displayRoll}%</strong> <span style="color: var(--text-secondary);">(objetivo efectivo: ${effectiveSkill}%)</span>`;
+            let resumenHTML = '';
+            let exprTexto = '';
+            let isCritState = false;
+            let isFumbleState = false;
 
-            if (finalRoll === 1) resumenHTML += ` <strong style="color: var(--accent);">★ Crítico (01)</strong>`;
-            else if (finalRoll === 100) resumenHTML += ` <strong style="color: #c96a65;">✖ Pifia (100)</strong>`;
+            if (subSystem === 'dg') {
+                exprTexto = `DG 1d100 vs ${effectiveSkill}%${modStr ? ` (base ${baseSkill}%${modStr})` : ''}${modeStr}${etiquetaSuffix}`;
+                resumenHTML = `<strong>Tirada DG: ${displayRoll}%</strong> <span style="color: var(--text-secondary);">(habilidad: ${effectiveSkill}%)</span>`;
 
-            const hard = Math.floor(effectiveSkill / 2);
-            const extreme = Math.floor(effectiveSkill / 5);
-            if (finalRoll <= extreme) {
-                resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito Extremo (≤ ${extreme}%)</span>`;
-            } else if (finalRoll <= hard) {
-                resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito Difícil (≤ ${hard}%)</span>`;
-            } else if (finalRoll <= effectiveSkill) {
-                resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito Normal (≤ ${effectiveSkill}%)</span>`;
+                if (finalRoll === 1 || (isDouble && finalRoll <= effectiveSkill)) {
+                    isCritState = true;
+                    const motivo = finalRoll === 1 ? '01' : `doble ${displayRoll} ≤ ${effectiveSkill}%`;
+                    resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">★ Crítico (${motivo})</span>`;
+                } else if (finalRoll === 100 || (isDouble && finalRoll > effectiveSkill)) {
+                    isFumbleState = true;
+                    const motivo = finalRoll === 100 ? '100' : `doble ${displayRoll} &gt; ${effectiveSkill}%`;
+                    resumenHTML += `<br><span style="color: #c96a65; font-weight: bold;">✖ Pifia (${motivo})</span>`;
+                } else if (finalRoll <= effectiveSkill) {
+                    resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito (${finalRoll} ≤ ${effectiveSkill}%)</span>`;
+                } else {
+                    resumenHTML += `<br><span style="color: #c96a65; font-weight: bold;">✘ Fallo (${finalRoll} &gt; ${effectiveSkill}%)</span>`;
+                }
             } else {
-                resumenHTML += `<br><span style="color: #c96a65; font-weight: bold;">✘ Fallo (&gt; ${effectiveSkill}%)</span>`;
+                const subTag = subSystem === 'coc' ? ' [CoC]' : '';
+                exprTexto = `BRP 1d100 vs ${effectiveSkill}%${modStr ? ` (base ${baseSkill}%${modStr})` : ''}${modeStr}${subTag}${etiquetaSuffix}`;
+                resumenHTML = `<strong>Tirada BRP: ${displayRoll}%</strong> <span style="color: var(--text-secondary);">(objetivo efectivo: ${effectiveSkill}%)</span>`;
+
+                let critFumbleTag = '';
+                if (subSystem === 'coc') {
+                    const fumbleThreshold = effectiveSkill < 50 ? 96 : 100;
+                    if (finalRoll === 1) {
+                        isCritState = true;
+                        critFumbleTag = ` <strong style="color: var(--accent);">★ Crítico (01)</strong>`;
+                    } else if (finalRoll >= fumbleThreshold) {
+                        isFumbleState = true;
+                        critFumbleTag = ` <strong style="color: #c96a65;">✖ Pifia (${displayRoll})</strong>`;
+                    }
+                } else {
+                    if (finalRoll === 1) {
+                        isCritState = true;
+                        critFumbleTag = ` <strong style="color: var(--accent);">★ Crítico (01)</strong>`;
+                    } else if (finalRoll === 100) {
+                        isFumbleState = true;
+                        critFumbleTag = ` <strong style="color: #c96a65;">✖ Pifia (100)</strong>`;
+                    }
+                }
+
+                resumenHTML += critFumbleTag;
+
+                const hard = Math.floor(effectiveSkill / 2);
+                const extreme = Math.floor(effectiveSkill / 5);
+                if (finalRoll <= extreme) {
+                    resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito Extremo (≤ ${extreme}%)</span>`;
+                } else if (finalRoll <= hard) {
+                    resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito Difícil (≤ ${hard}%)</span>`;
+                } else if (finalRoll <= effectiveSkill) {
+                    resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito Normal (≤ ${effectiveSkill}%)</span>`;
+                } else {
+                    resumenHTML += `<br><span style="color: #c96a65; font-weight: bold;">✘ Fallo (&gt; ${effectiveSkill}%)</span>`;
+                }
             }
 
-            return { system, sides: 100, brpSkill: baseSkill, brpMod: modPct, advMode, label, exprTexto, rolls, resumenHTML, canPush: false };
+            const rolls = [
+                ...tensRolls,
+                {
+                    val: units,
+                    tag: 'und',
+                    state: isCritState ? 'max' : (isFumbleState ? 'min' : 'normal')
+                }
+            ];
+
+            return { system, sides: 100, brpSkill: baseSkill, brpMod: modPct, brpSubSystem: subSystem, advMode, label, exprTexto, rolls, resumenHTML, canPush: false };
         }
 
         // 5. HITOS (3d10 -> DEL MEDIO)
@@ -1778,7 +1849,7 @@
         // 7. YEAR ZERO ENGINE (VAESEN)
         if (system === 'yze') {
             const pool = Math.min(30, Math.max(1, parseInt(payload.yzePool, 10) || 1));
-            const lockOnesOnPush = payload.yzeStressLock !== false && payload.yzeStressLock !== 'false';
+            const lockOnesOnPush = payload.yzeStressLock === true || payload.yzeStressLock === 'true';
             const isPush = Boolean(payload.isPush && Array.isArray(payload.previousRolls));
 
             let rolls = [];
@@ -1928,6 +1999,7 @@
                 system: 'brp',
                 brpSkill: document.getElementById('brpSkill').value,
                 brpMod: document.getElementById('brpMod').value,
+                brpSubSystem: document.querySelector('input[name="brpSubSystem"]:checked')?.value || 'standard',
                 advMode: document.getElementById('brpTensAdv').value,
                 label
             };
