@@ -44,6 +44,7 @@
             --summary-bg: rgba(145, 173, 150, 0.10);
             --reroll-card-bg: #222D27;
             --reroll-border: #4A5D50;
+            --modal-backdrop: rgba(12, 16, 14, 0.85);
 
             /* Estados de dados */
             --die-max-bg: #405D49;
@@ -70,6 +71,7 @@
             --summary-bg: #ECEFE9;
             --reroll-card-bg: #F2F5F0;
             --reroll-border: #B9C6BA;
+            --modal-backdrop: rgba(37, 45, 42, 0.65);
 
             /* Estados de dados */
             --die-max-bg: #405D49;
@@ -97,6 +99,110 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
+        /* =========================================================
+            POPUP / MODAL DE BIENVENIDA
+            ========================================================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: var(--modal-backdrop);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-overlay.hidden {
+            display: none;
+        }
+
+        .modal-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 420px;
+            padding: 26px 24px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-header {
+            text-align: center;
+        }
+
+        .modal-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .modal-header p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .modal-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .btn-modal-primary {
+            background-color: var(--primary);
+            color: var(--primary-text);
+            border: 1px solid var(--primary);
+            padding: 11px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-modal-primary:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .btn-modal-secondary {
+            background-color: var(--bg-secondary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 9px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-modal-secondary:hover {
+            color: var(--text-main);
+            border-color: var(--primary);
+        }
+
+        /* =========================================================
+            ESTRUCTURA PRINCIPAL
+            ========================================================= */
         .container {
             max-width: 1450px;
             margin: 0 auto;
@@ -775,6 +881,30 @@
 </head>
 <body>
 
+<!-- POPUP INICIAL DE USUARIO Y SALA -->
+<div id="welcomeModal" class="modal-overlay">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+            <h2 id="modalTitle">Entrar a la Mesa</h2>
+            <p>Indica tu nombre de jugador y la sala de partida, o entra directamente como invitado.</p>
+        </div>
+        <div class="modal-fields">
+            <div class="input-group">
+                <label for="modalUserInput">Nombre de Jugador / Personaje:</label>
+                <input type="text" id="modalUserInput" maxlength="30" placeholder="Ej. Aragorn, Investigador...">
+            </div>
+            <div class="input-group">
+                <label for="modalRoomInput">Nombre de la Sala:</label>
+                <input type="text" id="modalRoomInput" maxlength="30" placeholder="general">
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn-modal-primary" onclick="confirmarEntradaModal()">Aceptar</button>
+            <button type="button" class="btn-modal-secondary" onclick="entrarComoInvitado()">Continuar como invitado</button>
+        </div>
+    </div>
+</div>
+
 <div class="container">
     <header>
         <button id="themeToggleBtn" class="theme-btn-header" onclick="toggleTheme()" title="Cambiar Tema Día/Noche">🌙</button>
@@ -863,7 +993,7 @@
         <!-- Barra lateral de chat con scroll adaptativo -->
         <div class="chat-sidebar">
             <div class="chat-header">
-                <span id="roomTitle">Sala: General</span>
+                <span id="roomTitle">Sala: general</span>
                 
                 <div class="header-top-row">
                     <div class="config-section">
@@ -910,7 +1040,7 @@
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-    import { getDatabase, ref, push, update, onChildAdded, remove } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
+    import { getDatabase, ref, push, update, onChildAdded, remove, off } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyAtZTf5ggJx6z2_ZHBQNqD48neZehUPIEU",
@@ -930,23 +1060,77 @@
     let dadoSeleccionado = 20;
 
     const urlParams = new URLSearchParams(window.location.search);
-    let currentRoom = urlParams.get('sala') ? urlParams.get('sala').toLowerCase().trim() : 'general';
-    
-    document.getElementById('roomTitle').textContent = `Sala: ${currentRoom}`;
-    document.getElementById('roomInput').value = currentRoom;
+    const salaUrl = urlParams.get('sala') ? urlParams.get('sala').toLowerCase().trim() : '';
 
-    let nombreUsuario = sessionStorage.getItem('drrol_user');
-    if (!nombreUsuario) {
-        nombreUsuario = prompt("¿Cómo te llamas?") || "Jugador Anónimo";
-        sessionStorage.setItem('drrol_user', nombreUsuario);
+    let currentRoom = salaUrl || 'general';
+    let nombreUsuario = sessionStorage.getItem('drrol_rol_user') || 'usuario_anonimo';
+    let activeRoomRef = null;
+
+    const chatContainer = document.getElementById('chatMessages');
+    const welcomeModal = document.getElementById('welcomeModal');
+    const modalUserInput = document.getElementById('modalUserInput');
+    const modalRoomInput = document.getElementById('modalRoomInput');
+
+    function conectarSala(nombre, sala) {
+        nombreUsuario = nombre.trim() || 'usuario_anonimo';
+        currentRoom = sala.toLowerCase().trim() || 'general';
+
+        sessionStorage.setItem('drrol_rol_user', nombreUsuario);
+        document.getElementById('nombreInput').value = nombreUsuario;
+        document.getElementById('roomInput').value = currentRoom;
+        document.getElementById('roomTitle').textContent = `Sala: ${currentRoom}`;
+
+        // Actualizar URL sin recargar página
+        const nuevaUrl = `tiradordados.html?sala=${encodeURIComponent(currentRoom)}`;
+        window.history.replaceState({}, '', nuevaUrl);
+
+        // Desconectar listener anterior si existía
+        if (activeRoomRef) {
+            off(activeRoomRef);
+        }
+        chatContainer.innerHTML = '';
+
+        activeRoomRef = ref(db, `salas_rol/${currentRoom}/tiradas`);
+        onChildAdded(activeRoomRef, (snapshot) => {
+            renderTarjetaChat(snapshot.val());
+        });
     }
-    document.getElementById('nombreInput').value = nombreUsuario;
+
+    // Inicializar valores del popup
+    if (sessionStorage.getItem('drrol_rol_user')) {
+        modalUserInput.value = sessionStorage.getItem('drrol_rol_user');
+    }
+    if (salaUrl) {
+        modalRoomInput.value = salaUrl;
+    }
+
+    window.confirmarEntradaModal = function() {
+        const userVal = modalUserInput.value.trim() || 'usuario_anonimo';
+        const roomVal = modalRoomInput.value.toLowerCase().trim() || 'general';
+        welcomeModal.classList.add('hidden');
+        conectarSala(userVal, roomVal);
+    };
+
+    window.entrarComoInvitado = function() {
+        const roomVal = salaUrl || 'general';
+        welcomeModal.classList.add('hidden');
+        conectarSala('usuario_anonimo', roomVal);
+    };
+
+    // Permitir pulsar Enter dentro del popup
+    [modalUserInput, modalRoomInput].forEach(input => {
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                confirmarEntradaModal();
+            }
+        });
+    });
 
     window.guardarNombre = function() {
         const nuevoNombre = document.getElementById('nombreInput').value.trim();
         if (nuevoNombre) {
             nombreUsuario = nuevoNombre;
-            sessionStorage.setItem('drrol_user', nombreUsuario);
+            sessionStorage.setItem('drrol_rol_user', nombreUsuario);
             alert("¡Nombre actualizado correctamente!");
         }
     };
@@ -954,15 +1138,15 @@
     window.cambiarSala = function() {
         const nuevaSala = document.getElementById('roomInput').value.toLowerCase().trim();
         if (nuevaSala) {
-            window.location.href = `tiradordados.html?sala=${encodeURIComponent(nuevaSala)}`;
+            conectarSala(nombreUsuario, nuevaSala);
         }
     };
 
     window.limpiarSala = function() {
-        if (confirm("¿Estás seguro de que deseas limpiar todas las tiradas de esta sala para todos los jugadores?")) {
-            const salaRef = ref(db, `salas/${currentRoom}/tiradas`);
+        if (confirm(`¿Estás seguro de que deseas limpiar todas las tiradas de la sala "${currentRoom}" para todos los jugadores?`)) {
+            const salaRef = ref(db, `salas_rol/${currentRoom}/tiradas`);
             remove(salaRef).then(() => {
-                document.getElementById('chatMessages').innerHTML = '';
+                chatContainer.innerHTML = '';
             }).catch((error) => {
                 alert("Error al limpiar la sala: " + error.message);
             });
@@ -997,6 +1181,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
         initTheme();
+        modalUserInput.focus();
         window.addEventListener('scroll', () => {
             const btn = document.getElementById('scrollTopBtn');
             if (window.scrollY > 200) {
@@ -1157,7 +1342,7 @@
         document.getElementById('rollerResults').style.display = 'block';
 
         const horaActual = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        const salaRef = ref(db, `salas/${currentRoom}/tiradas`);
+        const salaRef = ref(db, `salas_rol/${currentRoom}/tiradas`);
 
         const nuevaTiradaRef = push(salaRef, {
             nombre: nombreUsuario,
@@ -1188,7 +1373,7 @@
         });
 
         const horaActual = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        const salaRef = ref(db, `salas/${currentRoom}/tiradas`);
+        const salaRef = ref(db, `salas_rol/${currentRoom}/tiradas`);
 
         push(salaRef, {
             nombre: nombreUsuario,
@@ -1206,11 +1391,7 @@
         });
     };
 
-    const chatContainer = document.getElementById('chatMessages');
-    const salaRef = ref(db, `salas/${currentRoom}/tiradas`);
-
-    onChildAdded(salaRef, (snapshot) => {
-        const data = snapshot.val();
+    function renderTarjetaChat(data) {
         if (!data) return;
 
         const miniContainer = document.createElement('div');
@@ -1243,7 +1424,7 @@
                             <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
                         </svg>
                     </span>
-                    <span>${data.nombre || 'Anónimo'}</span>
+                    <span>${data.nombre || 'usuario_anonimo'}</span>
                 </div>
                 <span class="chat-card-time">${data.tiempo || ''}</span>
             </div>
@@ -1259,7 +1440,7 @@
 
         card.querySelector('.chat-col-dice').appendChild(miniContainer);
         chatContainer.insertBefore(card, chatContainer.firstChild);
-    });
+    }
 </script>
 
 </body>
