@@ -29,7 +29,6 @@
             ========================================================= */
 
         :root {
-            /* Modo Oscuro por defecto */
             --bg-main: #171D1A;
             --bg-secondary: #202923;
             --card-bg: #29352D;
@@ -46,7 +45,6 @@
             --reroll-border: #4A5D50;
             --modal-backdrop: rgba(12, 16, 14, 0.85);
 
-            /* Estados de dados */
             --die-max-bg: #405D49;
             --die-max-border: #91AD96;
             --die-max-text: #E9EEE8;
@@ -56,7 +54,6 @@
         }
 
         body.light-mode {
-            /* Modo Claro */
             --bg-main: #F7F7F2;
             --bg-secondary: #ECEFE9;
             --card-bg: #FFFFFF;
@@ -73,7 +70,6 @@
             --reroll-border: #B9C6BA;
             --modal-backdrop: rgba(37, 45, 42, 0.65);
 
-            /* Estados de dados */
             --die-max-bg: #405D49;
             --die-max-border: #2F4636;
             --die-max-text: #FFFFFF;
@@ -99,9 +95,7 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* =========================================================
-            POPUP / MODAL DE BIENVENIDA
-            ========================================================= */
+        /* POPUP INICIAL */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -200,9 +194,7 @@
             border-color: var(--primary);
         }
 
-        /* =========================================================
-            ESTRUCTURA PRINCIPAL
-            ========================================================= */
+        /* ESTRUCTURA PRINCIPAL */
         .container {
             max-width: 1450px;
             margin: 0 auto;
@@ -290,10 +282,9 @@
             transform: scale(1.06);
         }
 
-        /* LAYOUT PRINCIPAL */
         .main-layout {
             display: grid;
-            grid-template-columns: 395px 1fr;
+            grid-template-columns: 405px 1fr;
             gap: 20px;
             flex: 1;
             align-items: start;
@@ -330,7 +321,6 @@
             border-bottom: 1px solid var(--border-color);
         }
 
-        /* SELECTOR DE DADOS GENÉRICO */
         .dice-type-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -339,20 +329,20 @@
         }
 
         .dice-type-btn {
-            padding: 9px 6px;
+            padding: 8px 6px;
             border-radius: 6px;
             border: 1px solid var(--border-color);
             background: var(--bg-secondary);
             color: var(--text-main);
             font-family: 'Cinzel', serif;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             cursor: pointer;
             transition: all 0.15s ease;
             text-align: center;
         }
 
-        .dice-type-btn:hover {
+        .dice-type-btn:hover:not(:disabled) {
             border-color: var(--primary);
             color: var(--accent);
         }
@@ -363,32 +353,49 @@
             color: var(--primary-text);
         }
 
+        .dice-type-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
         .roller-inputs {
             display: flex;
             flex-direction: column;
             gap: 12px;
         }
 
-        .inputs-row-2 {
+        .inputs-row-2,
+        .inputs-row-3 {
             display: grid;
-            grid-template-columns: 1fr 1fr;
             gap: 10px;
+        }
+
+        .inputs-row-2 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .inputs-row-3 {
+            grid-template-columns: repeat(3, 1fr);
         }
 
         .input-group {
             display: flex;
             flex-direction: column;
             gap: 4px;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 600;
             color: var(--text-secondary);
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
+        }
+
+        .input-group.hidden-field {
+            display: none;
         }
 
         .input-group input,
         .input-group select {
-            padding: 8px 10px;
+            padding: 8px 9px;
             font-size: 0.88rem;
             border: 1px solid var(--border-color);
             border-radius: 6px;
@@ -402,6 +409,17 @@
         .input-group input:focus,
         .input-group select:focus {
             border-color: var(--primary);
+        }
+
+        .system-rule-banner {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--primary);
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            line-height: 1.35;
         }
 
         #rollButton {
@@ -423,29 +441,6 @@
             background-color: var(--accent);
             border-color: var(--accent);
             color: var(--primary-text);
-        }
-
-        .quick-presets {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 2px;
-        }
-
-        .preset-chip {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            font-size: 0.72rem;
-            padding: 4px 8px;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .preset-chip:hover {
-            border-color: var(--primary);
-            color: var(--text-main);
         }
 
         .roller-results {
@@ -472,8 +467,8 @@
         }
         
         .die-box {
-            min-width: 44px;
-            height: 44px;
+            min-width: 46px;
+            height: 46px;
             padding: 0 8px;
             border-radius: 6px;
             display: flex;
@@ -486,12 +481,12 @@
         }
 
         .die-box .die-val {
-            font-size: 1rem;
+            font-size: 0.98rem;
         }
 
         .die-box .die-tag {
-            font-size: 0.6rem;
-            opacity: 0.85;
+            font-size: 0.58rem;
+            opacity: 0.88;
             text-transform: uppercase;
         }
 
@@ -525,12 +520,11 @@
             padding: 10px 12px;
             border-left: 4px solid var(--primary);
             border-radius: 4px;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             line-height: 1.45;
             color: var(--text-main);
         }
 
-        /* TARJETA DE AYUDA */
         .info-card {
             padding: 16px;
         }
@@ -538,30 +532,21 @@
         .info-list {
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            font-size: 0.8rem;
+            gap: 7px;
+            font-size: 0.78rem;
             color: var(--text-secondary);
-            line-height: 1.4;
+            line-height: 1.38;
         }
 
         .info-list strong {
             color: var(--accent);
         }
 
-        .info-list code {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            padding: 1px 5px;
-            border-radius: 4px;
-            font-size: 0.76rem;
-            color: var(--text-main);
-        }
-
-        /* BARRA LATERAL DE CHAT CON SCROLL */
+        /* CHAT DE SALA */
         .chat-sidebar {
             display: flex;
             flex-direction: column;
-            height: 770px;
+            height: 820px;
         }
 
         .chat-header {
@@ -699,7 +684,6 @@
             background: var(--primary);
         }
 
-        /* ESTRUCTURA DE 4 COLUMNAS PARA LAS TARJETAS */
         .chat-card {
             background: var(--bg-secondary);
             border: 1px solid var(--border-color);
@@ -708,7 +692,7 @@
             font-size: 0.85rem;
             border-left: 4px solid var(--primary);
             display: grid;
-            grid-template-columns: 155px 1fr 115px 195px;
+            grid-template-columns: 155px 1fr 125px 195px;
             gap: 12px;
             align-items: center;
             transition: background-color 0.25s ease, border-color 0.25s ease;
@@ -791,14 +775,14 @@
         }
 
         .chat-mini-die {
-            min-width: 26px;
+            min-width: 28px;
             height: 24px;
             padding: 0 5px;
             border-radius: 4px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
         }
 
@@ -871,6 +855,9 @@
             .header-banner-img {
                 height: 110px;
             }
+            .inputs-row-3 {
+                grid-template-columns: 1fr;
+            }
             .theme-btn-header {
                 top: 20px;
                 right: 20px;
@@ -913,73 +900,111 @@
         <div class="header-banner-wrap">
             <img src="./imagenes/lanzadorDados.jpg" alt="Lanzador de Dados" class="header-banner-img">
         </div>
-        <p class="header-subtitle">Mesa compartida en tiempo real · d4, d6, d8, d10, d12, d20 y d100</p>
+        <p class="header-subtitle">Mesa compartida en tiempo real · D20, Dragonbane, BRP, HITOS y Year Zero Engine</p>
     </header>
 
     <div class="main-layout">
-        <!-- Columna Izquierda: Lanzador Genérico + Notas de Uso -->
+        <!-- Columna Izquierda: Motor por Sistema + Guía -->
         <div class="left-column">
             <div class="dice-roller-box">
-                <div class="section-heading">Seleccionar Dado</div>
-
-                <div class="dice-type-grid" id="diceTypeGrid">
-                    <button type="button" class="dice-type-btn" data-sides="4" onclick="seleccionarDado(4)">d4</button>
-                    <button type="button" class="dice-type-btn" data-sides="6" onclick="seleccionarDado(6)">d6</button>
-                    <button type="button" class="dice-type-btn" data-sides="8" onclick="seleccionarDado(8)">d8</button>
-                    <button type="button" class="dice-type-btn" data-sides="10" onclick="seleccionarDado(10)">d10</button>
-                    <button type="button" class="dice-type-btn" data-sides="12" onclick="seleccionarDado(12)">d12</button>
-                    <button type="button" class="dice-type-btn active" data-sides="20" onclick="seleccionarDado(20)">d20</button>
-                    <button type="button" class="dice-type-btn" data-sides="100" onclick="seleccionarDado(100)">d100</button>
-                </div>
+                <div class="section-heading">Sistema y Dados</div>
 
                 <div class="roller-inputs">
                     <div class="input-group">
-                        <label for="rollSystem">Sistema / Regla de éxito:</label>
-                        <select id="rollSystem" onchange="actualizarEtiquetaSistema()">
-                            <option value="high">Estándar (Suma / Mayor gana)</option>
-                            <option value="low">Sacar igual o menos (≤ Dragonbane / BRP)</option>
+                        <label for="systemSelect">Sistema de Juego:</label>
+                        <select id="systemSelect" onchange="cambiarSistema()">
+                            <option value="d20_asc">1. D20 Ascendente (estilo D&amp;D)</option>
+                            <option value="dragonbane">2. D20 al Revés / Roll-under (estilo Dragonbane)</option>
+                            <option value="brp">3. BRP (estilo Call of Cthulhu)</option>
+                            <option value="hitos">4. HITOS (1d10 + Atributo + Habilidad)</option>
+                            <option value="yze">5. Year Zero Engine (Nd6 / Vaesen)</option>
                         </select>
                     </div>
 
-                    <div class="inputs-row-2">
-                        <div class="input-group">
-                            <label for="diceCount">Cantidad:</label>
+                    <div id="systemRuleBanner" class="system-rule-banner"></div>
+
+                    <div class="dice-type-grid" id="diceTypeGrid">
+                        <button type="button" class="dice-type-btn" data-sides="4" onclick="seleccionarDado(4)">d4</button>
+                        <button type="button" class="dice-type-btn" data-sides="6" onclick="seleccionarDado(6)">d6</button>
+                        <button type="button" class="dice-type-btn" data-sides="8" onclick="seleccionarDado(8)">d8</button>
+                        <button type="button" class="dice-type-btn" data-sides="10" onclick="seleccionarDado(10)">d10</button>
+                        <button type="button" class="dice-type-btn" data-sides="12" onclick="seleccionarDado(12)">d12</button>
+                        <button type="button" class="dice-type-btn active" data-sides="20" onclick="seleccionarDado(20)">d20</button>
+                        <button type="button" class="dice-type-btn" data-sides="100" onclick="seleccionarDado(100)">d100</button>
+                    </div>
+
+                    <!-- Campos genéricos D20 Asc / Dragonbane / BRP -->
+                    <div id="standardFields" class="inputs-row-2">
+                        <div class="input-group" id="countGroup">
+                            <label for="diceCount">Cantidad de dados:</label>
                             <input type="number" id="diceCount" min="1" max="50" value="1">
                         </div>
-                        <div class="input-group">
+                        <div class="input-group" id="modGroup">
                             <label for="diceModifier">Modificador (+/-):</label>
                             <input type="number" id="diceModifier" min="-100" max="100" value="0">
                         </div>
                     </div>
 
-                    <div class="inputs-row-2">
-                        <div class="input-group">
-                            <label for="rollMode">Modo de tirada:</label>
-                            <select id="rollMode">
-                                <option value="normal">Normal</option>
-                                <option value="advantage">Ventaja (Mejor)</option>
-                                <option value="disadvantage">Desventaja (Peor)</option>
+                    <div id="advantageTargetRow" class="inputs-row-2">
+                        <div class="input-group" id="advGroup">
+                            <label for="advMode">Ventaja / Desventaja:</label>
+                            <select id="advMode">
+                                <option value="none">Normal</option>
+                                <option value="advantage">Ventaja / Bono</option>
+                                <option value="disadvantage">Desventaja / Perdición</option>
                             </select>
                         </div>
-                        <div class="input-group">
-                            <label for="targetValue">Valor Objetivo:</label>
+                        <div class="input-group" id="targetGroup">
+                            <label id="targetLabel" for="targetValue">CD / CA Objetivo:</label>
                             <input type="number" id="targetValue" min="1" max="100" placeholder="Opcional">
                         </div>
                     </div>
 
+                    <!-- Campos específicos HITOS -->
+                    <div id="hitosFields" class="hidden-field">
+                        <div class="inputs-row-3" style="margin-bottom: 10px;">
+                            <div class="input-group">
+                                <label for="hitosAttr">Atributo:</label>
+                                <input type="number" id="hitosAttr" min="-20" max="30" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="hitosSkill">Habilidad:</label>
+                                <input type="number" id="hitosSkill" min="-20" max="30" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="hitosMod">Modificador:</label>
+                                <input type="number" id="hitosMod" min="-50" max="50" value="0">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="hitosDiff">Dificultad (Objetivo ≥):</label>
+                            <input type="number" id="hitosDiff" min="1" max="100" placeholder="Opcional">
+                        </div>
+                    </div>
+
+                    <!-- Campos específicos Year Zero Engine -->
+                    <div id="yzeFields" class="hidden-field">
+                        <div class="inputs-row-2">
+                            <div class="input-group">
+                                <label for="yzePool">Reserva de dados (Nd6):</label>
+                                <input type="number" id="yzePool" min="1" max="30" value="3">
+                            </div>
+                            <div class="input-group">
+                                <label for="yzeStressLock">Bloquear 1s al Forzar:</label>
+                                <select id="yzeStressLock">
+                                    <option value="true">Sí (estrés / bloqueados)</option>
+                                    <option value="false">No (solo conservar 6s)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="input-group">
-                        <label for="rollLabel">Etiqueta de tirada (Opcional):</label>
-                        <input type="text" id="rollLabel" maxlength="60" placeholder="Ej. Percepción, Espada, Esquivar...">
+                        <label for="rollLabel">Etiqueta / Acción (Opcional):</label>
+                        <input type="text" id="rollLabel" maxlength="60" placeholder="Ej. Ataque, Esquivar, Investigar...">
                     </div>
 
-                    <div class="quick-presets">
-                        <button type="button" class="preset-chip" onclick="aplicarPreset(20, 1, 0, 'high', 'normal', '')">1d20</button>
-                        <button type="button" class="preset-chip" onclick="aplicarPreset(6, 2, 0, 'high', 'normal', '')">2d6</button>
-                        <button type="button" class="preset-chip" onclick="aplicarPreset(20, 1, 0, 'low', 'normal', '14')">Dragonbane (≤14)</button>
-                        <button type="button" class="preset-chip" onclick="aplicarPreset(100, 1, 0, 'low', 'normal', '50')">BRP (≤50%)</button>
-                    </div>
-
-                    <button id="rollButton" onclick="lanzarDadosRol()">Lanzar Dados</button>
+                    <button id="rollButton" onclick="lanzarTiradaSistema()">Lanzar Dados</button>
                 </div>
 
                 <div id="rollerResults" class="roller-results" style="display: none;">
@@ -990,11 +1015,13 @@
             </div>
 
             <div class="info-card">
-                <div class="section-heading">Guía Rápida</div>
+                <div class="section-heading">Reglas por Sistema</div>
                 <div class="info-list">
-                    <div><strong>Estándar (Mayor gana):</strong> Suma los dados y el modificador. Si pones <strong>Valor Objetivo</strong> (ej. CD <code>15</code>), comprueba si llegas o lo superas (<code>≥</code>). <em>Ventaja</em> conserva el dado más alto.</div>
-                    <div><strong>Sacar igual o menos (≤ Dragonbane / BRP):</strong> Éxito si el resultado es <code>≤ Valor Objetivo</code>. Aquí <em>Ventaja (Boon)</em> conserva el dado <strong>más bajo</strong> y <em>Desventaja (Bane)</em> el más alto.</div>
-                    <div><strong>Críticos y Pifias:</strong> En modo <code>≤</code>, sacar <code>1</code> siempre es <strong>Crítico</strong> y sacar el máximo del dado (<code>20</code> en d20 o <code>100</code> en d100) es <strong>Pifia</strong>.</div>
+                    <div><strong>D20 ascendente:</strong> 1d20 + mod vs CD (<code>≥</code>). Ventaja = mayor de 2d20; Desventaja = menor. 20 nat = crítico, 1 nat = pifia.</div>
+                    <div><strong>Dragonbane:</strong> 1d20 vs objetivo (<code>≤</code>). Bono = menor de 2d20; Perdición = mayor. 1 = Dragón, 20 = Demonio.</div>
+                    <div><strong>BRP:</strong> 1d100 vs % habilidad (<code>≤</code>). Normal, Difícil (<code>≤ hab/2</code>) y Extremo (<code>≤ hab/5</code>). Dado extra de decenas: bono = decena menor, penalización = mayor.</div>
+                    <div><strong>HITOS:</strong> 1d10 + atributo + habilidad + modificador vs dificultad (<code>≥</code>).</div>
+                    <div><strong>Year Zero Engine:</strong> Nd6; cada <code>6</code> = 1 éxito (extras = proezas). Con <strong>⚡ Push</strong> se conservan los 6 (y se bloquean los 1 si aplica) y se relanza el resto.</div>
                 </div>
             </div>
         </div>
@@ -1186,6 +1213,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
         initTheme();
+        cambiarSistema();
         modalUserInput.focus();
         window.addEventListener('scroll', () => {
             const btn = document.getElementById('scrollTopBtn');
@@ -1201,18 +1229,6 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    window.actualizarEtiquetaSistema = function() {
-        const system = document.getElementById('rollSystem').value;
-        const modeSelect = document.getElementById('rollMode');
-        if (system === 'low') {
-            modeSelect.options[1].text = 'Ventaja (Dado menor)';
-            modeSelect.options[2].text = 'Desventaja (Dado mayor)';
-        } else {
-            modeSelect.options[1].text = 'Ventaja (Dado mayor)';
-            modeSelect.options[2].text = 'Desventaja (Dado menor)';
-        }
-    };
-
     window.seleccionarDado = function(caras) {
         if (!DADOS_PERMITIDOS.includes(caras)) return;
         dadoSeleccionado = caras;
@@ -1221,14 +1237,73 @@
         });
     };
 
-    window.aplicarPreset = function(caras, cantidad, mod, system, mode, target) {
-        seleccionarDado(caras);
-        document.getElementById('diceCount').value = cantidad;
-        document.getElementById('diceModifier').value = mod;
-        document.getElementById('rollSystem').value = system;
-        actualizarEtiquetaSistema();
-        document.getElementById('rollMode').value = mode;
-        document.getElementById('targetValue').value = target;
+    function setDiceButtonsDisabled(disabled, forcedSide = null) {
+        if (forcedSide !== null) {
+            seleccionarDado(forcedSide);
+        }
+        document.querySelectorAll('.dice-type-btn').forEach(btn => {
+            btn.disabled = disabled;
+        });
+    }
+
+    window.cambiarSistema = function() {
+        const sys = document.getElementById('systemSelect').value;
+        const banner = document.getElementById('systemRuleBanner');
+        const standardFields = document.getElementById('standardFields');
+        const advTargetRow = document.getElementById('advantageTargetRow');
+        const countGroup = document.getElementById('countGroup');
+        const modGroup = document.getElementById('modGroup');
+        const advGroup = document.getElementById('advGroup');
+        const targetGroup = document.getElementById('targetGroup');
+        const targetLabel = document.getElementById('targetLabel');
+        const advSelect = document.getElementById('advMode');
+        const hitosFields = document.getElementById('hitosFields');
+        const yzeFields = document.getElementById('yzeFields');
+
+        standardFields.classList.remove('hidden-field');
+        advTargetRow.classList.remove('hidden-field');
+        countGroup.classList.remove('hidden-field');
+        modGroup.classList.remove('hidden-field');
+        advGroup.classList.remove('hidden-field');
+        targetGroup.classList.remove('hidden-field');
+        hitosFields.classList.add('hidden-field');
+        yzeFields.classList.add('hidden-field');
+        setDiceButtonsDisabled(false);
+
+        advSelect.options[1].text = 'Ventaja (Mayor)';
+        advSelect.options[2].text = 'Desventaja (Menor)';
+
+        if (sys === 'd20_asc') {
+            setDiceButtonsDisabled(false, 20);
+            targetLabel.textContent = 'CD / CA Objetivo:';
+            banner.innerHTML = '<strong>D20 Ascendente:</strong> Tirada + modificador vs CD (<code>≥</code>). Ventaja = mayor de 2d20; Desventaja = menor. 20 nat = crítico, 1 nat = pifia.';
+        } else if (sys === 'dragonbane') {
+            setDiceButtonsDisabled(false, 20);
+            advSelect.options[1].text = 'Bono (Menor de 2d20)';
+            advSelect.options[2].text = 'Perdición (Mayor de 2d20)';
+            targetLabel.textContent = 'Objetivo (≤):';
+            banner.innerHTML = '<strong>Dragonbane:</strong> Tirada vs objetivo (<code>≤</code>). <code>1</code> = Dragón (crítico), <code>20</code> = Demonio (pifia). Bono toma el menor; Perdición, el mayor.';
+        } else if (sys === 'brp') {
+            setDiceButtonsDisabled(true, 100);
+            countGroup.classList.add('hidden-field');
+            modGroup.classList.add('hidden-field');
+            advSelect.options[1].text = 'Bono (Decena menor)';
+            advSelect.options[2].text = 'Penalización (Decena mayor)';
+            targetLabel.textContent = '% Habilidad:';
+            banner.innerHTML = '<strong>BRP:</strong> 1d100 vs % habilidad (<code>≤</code>). Calcula Normal, Difícil (<code>≤ hab/2</code>) y Extremo (<code>≤ hab/5</code>). Dado extra de decenas con Bono/Penalización.';
+        } else if (sys === 'hitos') {
+            setDiceButtonsDisabled(true, 10);
+            standardFields.classList.add('hidden-field');
+            advTargetRow.classList.add('hidden-field');
+            hitosFields.classList.remove('hidden-field');
+            banner.innerHTML = '<strong>HITOS:</strong> 1d10 + Atributo + Habilidad + Modificador vs Dificultad (<code>≥</code>).';
+        } else if (sys === 'yze') {
+            setDiceButtonsDisabled(true, 6);
+            standardFields.classList.add('hidden-field');
+            advTargetRow.classList.add('hidden-field');
+            yzeFields.classList.remove('hidden-field');
+            banner.innerHTML = '<strong>Year Zero Engine:</strong> Reserva de Nd6; cada <code>6</code> = 1 éxito (extras = proezas). Usa <strong>⚡ Push</strong> en la sala para forzar los dados restantes.';
+        }
     };
 
     function tirarDadoUnico(caras) {
@@ -1242,117 +1317,283 @@
         return (valor % caras) + 1;
     }
 
-    function calcularResultadoTirada(config) {
-        const { sides, count, modifier, system, mode, targetValue, label } = config;
-        const isRollUnder = (system === 'low');
-        let rolls = [];
+    function tirarDecena() {
+        // Devuelve decena entre 0 y 90 (00, 10, 20, ..., 90)
+        return (tirarDadoUnico(10) - 1) * 10;
+    }
 
-        if ((mode === 'advantage' || mode === 'disadvantage') && count === 1) {
-            const r1 = tirarDadoUnico(sides);
-            const r2 = tirarDadoUnico(sides);
-            let chosenIndex = 0;
+    function tirarUnidad() {
+        // Devuelve unidad entre 0 y 9
+        return tirarDadoUnico(10) - 1;
+    }
 
-            if (isRollUnder) {
-                // En sistemas roll-under (Dragonbane / BRP), ventaja = menor, desventaja = mayor
-                chosenIndex = (mode === 'advantage') ? (r1 <= r2 ? 0 : 1) : (r1 >= r2 ? 0 : 1);
+    function construirPorcentajeBRP(tens, units) {
+        const raw = tens + units;
+        return raw === 0 ? 100 : raw;
+    }
+
+    function calcularResultadoSistema(payload) {
+        const system = payload.system || 'd20_asc';
+        const label = (payload.label || '').trim();
+        const etiquetaSuffix = label ? ` — ${label}` : '';
+
+        if (system === 'd20_asc') {
+            const sides = payload.sides || 20;
+            const count = Math.min(50, Math.max(1, parseInt(payload.count, 10) || 1));
+            const mod = Math.min(100, Math.max(-100, parseInt(payload.modifier, 10) || 0));
+            const advMode = payload.advMode || 'none';
+            const cd = parseInt(payload.targetValue, 10) || 0;
+
+            let rolls = [];
+            if ((advMode === 'advantage' || advMode === 'disadvantage') && count === 1) {
+                const r1 = tirarDadoUnico(sides);
+                const r2 = tirarDadoUnico(sides);
+                const keepIdx = advMode === 'advantage' ? (r1 >= r2 ? 0 : 1) : (r1 <= r2 ? 0 : 1);
+                rolls = [
+                    { val: r1, tag: `d${sides}`, dropped: keepIdx !== 0 },
+                    { val: r2, tag: `d${sides}`, dropped: keepIdx !== 1 }
+                ];
             } else {
-                // En sistemas estándar, ventaja = mayor, desventaja = menor
-                chosenIndex = (mode === 'advantage') ? (r1 >= r2 ? 0 : 1) : (r1 <= r2 ? 0 : 1);
+                for (let i = 0; i < count; i++) {
+                    rolls.push({ val: tirarDadoUnico(sides), tag: `d${sides}`, dropped: false });
+                }
             }
 
-            rolls = [
-                { val: r1, dropped: chosenIndex !== 0 },
-                { val: r2, dropped: chosenIndex !== 1 }
-            ];
-        } else {
-            for (let i = 0; i < count; i++) {
-                rolls.push({ val: tirarDadoUnico(sides), dropped: false });
+            const kept = rolls.filter(r => !r.dropped).map(r => r.val);
+            const sumKept = kept.reduce((a, b) => a + b, 0);
+            const total = sumKept + mod;
+            const modStr = mod > 0 ? `+${mod}` : (mod < 0 ? `${mod}` : '');
+            const modeStr = (advMode === 'advantage' && count === 1) ? ' [Ventaja]' :
+                            (advMode === 'disadvantage' && count === 1) ? ' [Desventaja]' : '';
+            const exprTexto = `${count}d${sides}${modStr}${modeStr}${etiquetaSuffix}`;
+
+            let resumenHTML = `<strong>Total: ${total}</strong> <span style="color: var(--text-secondary);">(${kept.join(' + ')}${modStr})</span>`;
+            if (sides === 20 && count === 1) {
+                if (kept[0] === 20) resumenHTML += ` <strong style="color: var(--accent);">★ Crítico Natural (20)</strong>`;
+                else if (kept[0] === 1) resumenHTML += ` <strong style="color: #c96a65;">✖ Pifia Natural (1)</strong>`;
             }
+            if (cd > 0) {
+                resumenHTML += total >= cd
+                    ? `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito (${total} ≥ CD ${cd})</span>`
+                    : `<br><span style="color: #c96a65; font-weight: bold;">✘ Fallo (${total} &lt; CD ${cd})</span>`;
+            }
+
+            return { system, sides, count, modifier: mod, advMode, targetValue: cd, label, exprTexto, rolls, resumenHTML, canPush: false };
         }
 
-        const activeRolls = rolls.filter(r => !r.dropped).map(r => r.val);
-        const sumActive = activeRolls.reduce((acc, n) => acc + n, 0);
-        const total = sumActive + modifier;
+        if (system === 'dragonbane') {
+            const sides = payload.sides || 20;
+            const count = Math.min(50, Math.max(1, parseInt(payload.count, 10) || 1));
+            const mod = Math.min(100, Math.max(-100, parseInt(payload.modifier, 10) || 0));
+            const advMode = payload.advMode || 'none';
+            const target = parseInt(payload.targetValue, 10) || 0;
 
-        const modTexto = modifier > 0 ? `+${modifier}` : (modifier < 0 ? `${modifier}` : '');
-        const modeTag = (mode === 'advantage' && count === 1) ? ' [Ventaja]' :
-                        (mode === 'disadvantage' && count === 1) ? ' [Desventaja]' : '';
-        const sysTag = isRollUnder ? ' [≤]' : '';
-        const exprTexto = `${count}d${sides}${modTexto}${modeTag}${sysTag}${label ? ` — ${label}` : ''}`;
-
-        let resumenHTML = `<strong>Resultado: ${total}</strong> <span style="color: var(--text-secondary);">(${activeRolls.join(' + ')}${modTexto})</span>`;
-
-        if (isRollUnder) {
-            const naturalDie = activeRolls[0];
-            if (targetValue && targetValue > 0) {
-                if (total <= targetValue) {
-                    resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito (${total} ≤ ${targetValue})</span>`;
-                } else {
-                    resumenHTML += `<br><span style="color: #c96a65; font-weight: bold;">✘ Fallo (${total} &gt; ${targetValue})</span>`;
-                }
-            }
-            if (count === 1) {
-                if (naturalDie === 1) {
-                    resumenHTML += ` <strong style="color: var(--accent);">★ Crítico (${sides === 100 ? '01' : '1'})</strong>`;
-                } else if (naturalDie === sides) {
-                    resumenHTML += ` <strong style="color: #c96a65;">✖ Pifia (${sides})</strong>`;
-                }
-            }
-        } else if (targetValue && targetValue > 0) {
-            if (total >= targetValue) {
-                resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Superado (${total} ≥ ${targetValue})</span>`;
+            let rolls = [];
+            if ((advMode === 'advantage' || advMode === 'disadvantage') && count === 1) {
+                const r1 = tirarDadoUnico(sides);
+                const r2 = tirarDadoUnico(sides);
+                // Bono = menor; Perdición = mayor
+                const keepIdx = advMode === 'advantage' ? (r1 <= r2 ? 0 : 1) : (r1 >= r2 ? 0 : 1);
+                rolls = [
+                    { val: r1, tag: `d${sides}`, dropped: keepIdx !== 0 },
+                    { val: r2, tag: `d${sides}`, dropped: keepIdx !== 1 }
+                ];
             } else {
-                resumenHTML += `<br><span style="color: #c96a65; font-weight: bold;">✘ No alcanzado (${total} &lt; ${targetValue})</span>`;
+                for (let i = 0; i < count; i++) {
+                    rolls.push({ val: tirarDadoUnico(sides), tag: `d${sides}`, dropped: false });
+                }
             }
+
+            const kept = rolls.filter(r => !r.dropped).map(r => r.val);
+            const baseRoll = kept[0];
+            const total = baseRoll + mod;
+            const modStr = mod > 0 ? `+${mod}` : (mod < 0 ? `${mod}` : '');
+            const modeStr = (advMode === 'advantage' && count === 1) ? ' [Bono: menor]' :
+                            (advMode === 'disadvantage' && count === 1) ? ' [Perdición: mayor]' : '';
+            const exprTexto = `${count}d${sides}${modStr}${modeStr}${etiquetaSuffix}`;
+
+            let resumenHTML = `<strong>Resultado: ${total}</strong>${modStr ? ` <span style="color: var(--text-secondary);">(${baseRoll}${modStr})</span>` : ''}`;
+            if (sides === 20 && baseRoll === 1) {
+                resumenHTML += ` <strong style="color: var(--accent);">🐉 ¡Dragón! (Crítico)</strong>`;
+            } else if (sides === 20 && baseRoll === 20) {
+                resumenHTML += ` <strong style="color: #c96a65;">👹 ¡Demonio! (Pifia)</strong>`;
+            }
+            if (target > 0) {
+                resumenHTML += total <= target
+                    ? `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito (${total} ≤ ${target})</span>`
+                    : `<br><span style="color: #c96a65; font-weight: bold;">✘ Fallo (${total} &gt; ${target})</span>`;
+            }
+
+            return { system, sides, count, modifier: mod, advMode, targetValue: target, label, exprTexto, rolls, resumenHTML, canPush: false };
+        }
+
+        if (system === 'brp') {
+            const advMode = payload.advMode || 'none';
+            const skill = parseInt(payload.targetValue, 10) || 0;
+            const units = tirarUnidad();
+
+            let tensRolls = [];
+            if (advMode === 'advantage' || advMode === 'disadvantage') {
+                const t1 = tirarDecena();
+                const t2 = tirarDecena();
+                const keepIdx = advMode === 'advantage' ? (t1 <= t2 ? 0 : 1) : (t1 >= t2 ? 0 : 1);
+                tensRolls = [
+                    { val: t1, tag: 'dec', dropped: keepIdx !== 0 },
+                    { val: t2, tag: 'dec', dropped: keepIdx !== 1 }
+                ];
+            } else {
+                tensRolls = [{ val: tirarDecena(), tag: 'dec', dropped: false }];
+            }
+
+            const chosenTens = tensRolls.find(t => !t.dropped).val;
+            const finalRoll = construirPorcentajeBRP(chosenTens, units);
+            const rolls = [...tensRolls, { val: units, tag: 'und', dropped: false }];
+
+            const modeStr = advMode === 'advantage' ? ' [Bono]' :
+                            advMode === 'disadvantage' ? ' [Penalización]' : '';
+            const exprTexto = `1d100${modeStr}${etiquetaSuffix}`;
+
+            const displayRoll = finalRoll === 100 ? '100' : String(finalRoll).padStart(2, '0');
+            let resumenHTML = `<strong>Tirada BRP: ${displayRoll}%</strong> <span style="color: var(--text-secondary);">(decena ${String(chosenTens).padStart(2, '0')} + unidad ${units})</span>`;
+
+            if (finalRoll === 1) {
+                resumenHTML += ` <strong style="color: var(--accent);">★ Crítico (01)</strong>`;
+            } else if (finalRoll === 100) {
+                resumenHTML += ` <strong style="color: #c96a65;">✖ Pifia (100)</strong>`;
+            }
+
+            if (skill > 0) {
+                const hard = Math.floor(skill / 2);
+                const extreme = Math.floor(skill / 5);
+                if (finalRoll <= extreme) {
+                    resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito Extremo (≤ ${extreme}%)</span>`;
+                } else if (finalRoll <= hard) {
+                    resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito Difícil (≤ ${hard}%)</span>`;
+                } else if (finalRoll <= skill) {
+                    resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito Normal (≤ ${skill}%)</span>`;
+                } else {
+                    resumenHTML += `<br><span style="color: #c96a65; font-weight: bold;">✘ Fallo (&gt; ${skill}%)</span>`;
+                }
+            }
+
+            return { system, sides: 100, count: 1, modifier: 0, advMode, targetValue: skill, label, exprTexto, rolls, resumenHTML, canPush: false };
+        }
+
+        if (system === 'hitos') {
+            const attr = parseInt(payload.hitosAttr, 10) || 0;
+            const skill = parseInt(payload.hitosSkill, 10) || 0;
+            const mod = parseInt(payload.hitosMod, 10) || 0;
+            const diff = parseInt(payload.hitosDiff, 10) || 0;
+
+            const d10 = tirarDadoUnico(10);
+            const bonusTotal = attr + skill + mod;
+            const total = d10 + bonusTotal;
+            const bonusStr = bonusTotal >= 0 ? `+${bonusTotal}` : `${bonusTotal}`;
+            const exprTexto = `1d10${bonusStr} (Atr ${attr} / Hab ${skill} / Mod ${mod})${etiquetaSuffix}`;
+
+            let resumenHTML = `<strong>Total: ${total}</strong> <span style="color: var(--text-secondary);">(1d10: ${d10} ${bonusStr})</span>`;
+            if (diff > 0) {
+                resumenHTML += total >= diff
+                    ? `<br><span style="color: var(--accent); font-weight: bold;">✔ Supera Dificultad (${total} ≥ ${diff})</span>`
+                    : `<br><span style="color: #c96a65; font-weight: bold;">✘ No supera Dificultad (${total} &lt; ${diff})</span>`;
+            }
+
+            const rolls = [{ val: d10, tag: 'd10', dropped: false }];
+            return { system, sides: 10, count: 1, modifier: mod, hitosAttr: attr, hitosSkill: skill, hitosMod: mod, hitosDiff: diff, label, exprTexto, rolls, resumenHTML, canPush: false };
+        }
+
+        // 5. Year Zero Engine (Nd6)
+        const pool = Math.min(30, Math.max(1, parseInt(payload.yzePool, 10) || 1));
+        const lockOnesOnPush = payload.yzeStressLock !== false && payload.yzeStressLock !== 'false';
+        const isPush = Boolean(payload.isPush && Array.isArray(payload.previousRolls));
+
+        let rolls = [];
+        if (!isPush) {
+            for (let i = 0; i < pool; i++) {
+                const v = tirarDadoUnico(6);
+                rolls.push({ val: v, tag: 'd6', dropped: false, locked: false });
+            }
+        } else {
+            rolls = payload.previousRolls.map(d => {
+                if (d.val === 6) {
+                    return { val: 6, tag: 'd6', dropped: false, locked: true };
+                }
+                if (d.val === 1 && lockOnesOnPush) {
+                    return { val: 1, tag: 'bloq', dropped: false, locked: true };
+                }
+                return { val: tirarDadoUnico(6), tag: 'd6', dropped: false, locked: false };
+            });
+        }
+
+        const sixes = rolls.filter(r => r.val === 6).length;
+        const ones = rolls.filter(r => r.val === 1).length;
+        const extraSuccesses = Math.max(0, sixes - 1);
+        const exprTexto = `${rolls.length}d6${isPush ? ' [PUSH]' : ''}${etiquetaSuffix}`;
+
+        let resumenHTML = '';
+        if (sixes >= 1) {
+            resumenHTML += `<strong style="color: var(--accent);">✔ Éxito (${sixes} ${sixes === 1 ? 'éxito' : 'éxitos'})</strong>`;
+            if (extraSuccesses > 0) {
+                resumenHTML += ` · <span style="color: var(--accent); font-weight: 700;">+${extraSuccesses} ${extraSuccesses === 1 ? 'proeza/efecto' : 'proezas/efectos'}</span>`;
+            }
+        } else {
+            resumenHTML += `<strong style="color: #c96a65;">✘ Sin éxitos (0 seis)</strong>`;
+        }
+
+        if (ones > 0 && lockOnesOnPush && isPush) {
+            resumenHTML += `<br><span style="color: #c96a65; font-size: 0.78rem;">⚠ ${ones} dado(s) con 1 bloqueado(s) por Push</span>`;
         }
 
         return {
-            sides,
-            count,
-            modifier,
-            system: system || 'high',
-            mode,
-            targetValue: targetValue || 0,
-            label: label || '',
+            system: 'yze',
+            sides: 6,
+            count: rolls.length,
+            yzePool: rolls.length,
+            yzeStressLock: lockOnesOnPush,
+            isPush,
+            canPush: !isPush,
+            label,
             exprTexto,
             rolls,
-            total,
             resumenHTML
         };
     }
 
     function renderDadosVisuales(rolls, sides, system, containerEl, mini = false) {
-        const isRollUnder = (system === 'low');
         containerEl.innerHTML = '';
-
         rolls.forEach(d => {
             const box = document.createElement('div');
             box.className = mini ? 'chat-mini-die' : 'die-box';
 
-            const isGoodExtreme = isRollUnder ? (d.val === 1) : (d.val === sides);
-            const isBadExtreme = isRollUnder ? (d.val === sides) : (d.val === 1);
-
+            let stateClass = 'bg-normal-dice';
             if (d.dropped) {
-                box.classList.add('bg-dropped-dice');
-            } else if (isGoodExtreme) {
-                box.classList.add('bg-max-dice');
-            } else if (isBadExtreme) {
-                box.classList.add('bg-min-dice');
+                stateClass = 'bg-dropped-dice';
+            } else if (system === 'yze') {
+                if (d.val === 6) stateClass = 'bg-max-dice';
+                else if (d.val === 1 && d.locked) stateClass = 'bg-min-dice';
+            } else if (system === 'dragonbane' || system === 'brp') {
+                if (d.val === 1 && (system === 'dragonbane' || d.tag === 'und')) stateClass = 'bg-max-dice';
+                else if (d.val === sides) stateClass = 'bg-min-dice';
             } else {
-                box.classList.add('bg-normal-dice');
+                if (d.val === sides) stateClass = 'bg-max-dice';
+                else if (d.val === 1 && sides === 20) stateClass = 'bg-min-dice';
             }
 
+            box.classList.add(stateClass);
+
+            const displayVal = (d.tag === 'dec') ? String(d.val).padStart(2, '0') : d.val;
+
             if (mini) {
-                box.textContent = d.val;
-                box.title = `d${sides}: ${d.val}${d.dropped ? ' (descartado)' : ''}`;
+                box.textContent = displayVal;
+                box.title = `${d.tag || 'd' + sides}: ${displayVal}${d.dropped ? ' (descartado)' : ''}${d.locked ? ' (conservado/bloqueado)' : ''}`;
             } else {
                 const valSpan = document.createElement('span');
                 valSpan.className = 'die-val';
-                valSpan.textContent = d.val;
+                valSpan.textContent = displayVal;
 
                 const tagSpan = document.createElement('span');
                 tagSpan.className = 'die-tag';
-                tagSpan.textContent = d.dropped ? 'desc' : `d${sides}`;
+                tagSpan.textContent = d.dropped ? 'desc' : (d.tag || `d${sides}`);
 
                 box.appendChild(valSpan);
                 box.appendChild(tagSpan);
@@ -1362,27 +1603,27 @@
         });
     }
 
-    window.lanzarDadosRol = function() {
-        const count = Math.min(50, Math.max(1, parseInt(document.getElementById('diceCount').value, 10) || 1));
-        const modifier = Math.min(100, Math.max(-100, parseInt(document.getElementById('diceModifier').value, 10) || 0));
-        const system = document.getElementById('rollSystem').value;
-        const mode = document.getElementById('rollMode').value;
-        const targetRaw = parseInt(document.getElementById('targetValue').value, 10);
-        const targetValue = (!isNaN(targetRaw) && targetRaw >= 1) ? targetRaw : 0;
-        const label = document.getElementById('rollLabel').value.trim();
-
-        document.getElementById('diceCount').value = count;
-        document.getElementById('diceModifier').value = modifier;
-
-        const resultado = calcularResultadoTirada({
+    function recolectarPayloadFormulario() {
+        return {
+            system: document.getElementById('systemSelect').value,
             sides: dadoSeleccionado,
-            count,
-            modifier,
-            system,
-            mode,
-            targetValue,
-            label
-        });
+            count: parseInt(document.getElementById('diceCount').value, 10) || 1,
+            modifier: parseInt(document.getElementById('diceModifier').value, 10) || 0,
+            advMode: document.getElementById('advMode').value,
+            targetValue: parseInt(document.getElementById('targetValue').value, 10) || 0,
+            hitosAttr: parseInt(document.getElementById('hitosAttr').value, 10) || 0,
+            hitosSkill: parseInt(document.getElementById('hitosSkill').value, 10) || 0,
+            hitosMod: parseInt(document.getElementById('hitosMod').value, 10) || 0,
+            hitosDiff: parseInt(document.getElementById('hitosDiff').value, 10) || 0,
+            yzePool: parseInt(document.getElementById('yzePool').value, 10) || 1,
+            yzeStressLock: document.getElementById('yzeStressLock').value === 'true',
+            label: document.getElementById('rollLabel').value.trim()
+        };
+    }
+
+    window.lanzarTiradaSistema = function() {
+        const payload = recolectarPayloadFormulario();
+        const resultado = calcularResultadoSistema(payload);
 
         renderDadosVisuales(resultado.rolls, resultado.sides, resultado.system, document.getElementById('diceOutput'), false);
         document.getElementById('rollSummary').innerHTML = resultado.resumenHTML;
@@ -1392,51 +1633,40 @@
         const salaRef = ref(db, `salas_rol/${currentRoom}/tiradas`);
 
         const nuevaTiradaRef = push(salaRef, {
+            ...resultado,
             nombre: nombreUsuario,
-            exprTexto: resultado.exprTexto,
-            resumenTexto: resultado.resumenHTML,
-            sides: resultado.sides,
-            count: resultado.count,
-            modifier: resultado.modifier,
-            system: resultado.system,
-            mode: resultado.mode,
-            targetValue: resultado.targetValue,
-            label: resultado.label,
-            rolls: resultado.rolls,
-            isReroll: false,
             tiempo: horaActual
         });
 
         update(nuevaTiradaRef, { id: nuevaTiradaRef.key });
     };
 
-    window.repetirTiradaSala = function(sides, count, modifier, system, mode, targetValue, label) {
-        const resultado = calcularResultadoTirada({
-            sides,
-            count,
-            modifier,
-            system,
-            mode,
-            targetValue,
-            label
+    window.repetirTiradaSala = function(snapshotKey, forcePush = false) {
+        const cardEl = document.querySelector(`[data-roll-id="${snapshotKey}"]`);
+        if (!cardEl || !cardEl._rollData) return;
+        const prev = cardEl._rollData;
+
+        const resultado = calcularResultadoSistema({
+            ...prev,
+            isPush: forcePush,
+            previousRolls: forcePush ? prev.rolls : null
         });
+
+        if (forcePush && snapshotKey) {
+            update(ref(db, `salas_rol/${currentRoom}/tiradas/${snapshotKey}`), { canPush: false });
+            const pushBtn = cardEl.querySelector('.push-btn');
+            if (pushBtn) {
+                pushBtn.disabled = true;
+                pushBtn.style.opacity = '0.45';
+            }
+        }
 
         const horaActual = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         const salaRef = ref(db, `salas_rol/${currentRoom}/tiradas`);
 
         push(salaRef, {
+            ...resultado,
             nombre: nombreUsuario,
-            exprTexto: resultado.exprTexto,
-            resumenTexto: resultado.resumenHTML,
-            sides: resultado.sides,
-            count: resultado.count,
-            modifier: resultado.modifier,
-            system: resultado.system,
-            mode: resultado.mode,
-            targetValue: resultado.targetValue,
-            label: resultado.label,
-            rolls: resultado.rolls,
-            isReroll: true,
             tiempo: horaActual
         });
     };
@@ -1444,8 +1674,8 @@
     function renderTarjetaChat(data) {
         if (!data) return;
 
-        const systemUsed = data.system || 'high';
-        const targetUsed = data.targetValue || data.brpTarget || 0;
+        const systemUsed = data.system || 'd20_asc';
+        const rollId = data.id || `local_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
 
         const miniContainer = document.createElement('div');
         miniContainer.style.display = 'flex';
@@ -1457,18 +1687,22 @@
             renderDadosVisuales(data.rolls, data.sides || 20, systemUsed, miniContainer, true);
         }
 
-        const safeLabel = (data.label || '').replace(/'/g, "\\'");
-        const botonRepetirHTML = `<button class="reroll-btn" onclick="repetirTiradaSala(${data.sides || 20}, ${data.count || 1}, ${data.modifier || 0}, '${systemUsed}', '${data.mode || 'normal'}', ${targetUsed}, '${safeLabel}')">↻ Repetir</button>`;
-
-        let cardClass = "chat-card";
-        let subTextoTipo = data.exprTexto || `1d${data.sides || 20}`;
-        if (data.isReroll) {
-            cardClass += " reroll-card";
-            subTextoTipo = `↻ Repetida — ${subTextoTipo}`;
+        let accionesHTML = `<button class="reroll-btn" onclick="repetirTiradaSala('${rollId}', false)">↻ Repetir</button>`;
+        if (systemUsed === 'yze' && data.canPush) {
+            accionesHTML = `
+                <div style="display:flex; flex-direction:column; gap:4px; width:100%;">
+                    <button class="reroll-btn push-btn" onclick="repetirTiradaSala('${rollId}', true)">⚡ Push</button>
+                    <button class="reroll-btn" onclick="repetirTiradaSala('${rollId}', false)">↻ Repetir</button>
+                </div>
+            `;
         }
+
+        const cardClass = (data.isPush) ? 'chat-card reroll-card' : 'chat-card';
 
         const card = document.createElement('div');
         card.className = cardClass;
+        card.setAttribute('data-roll-id', rollId);
+        card._rollData = data;
         card.innerHTML = `
             <div class="chat-col-user">
                 <div class="chat-user-info">
@@ -1482,11 +1716,11 @@
                 <span class="chat-card-time">${data.tiempo || ''}</span>
             </div>
             <div class="chat-col-details">
-                <span style="font-size: 0.75rem; color: var(--text-secondary);">${subTextoTipo}</span>
-                <div>${data.resumenTexto || ''}</div>
+                <span style="font-size: 0.75rem; color: var(--text-secondary);">${data.exprTexto || ''}</span>
+                <div>${data.resumenHTML || ''}</div>
             </div>
             <div class="chat-col-action">
-                ${botonRepetirHTML}
+                ${accionesHTML}
             </div>
             <div class="chat-col-dice"></div>
         `;
