@@ -1284,13 +1284,13 @@
 
 <!-- BOTONES FLOTANTES INFERIORES -->
 <div class="floating-btn-container">
-    <a href="index.html" class="floating-action-btn" title="Volver al Inicio (Hub)">
+    <button type="button" class="floating-action-btn" onclick="volverAnterior()" title="Volver a la página anterior">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle;">
             <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
         </svg>
-    </a>
-    <button class="floating-action-btn" onclick="history.back()" title="Volver atrás">◁</button>
-    <button id="scrollTopBtn" class="scroll-top-btn" onclick="scrollToTop()" title="Subir arriba">▲</button>
+    </button>
+    <button type="button" class="floating-action-btn" onclick="volverAnterior()" title="Volver atrás">◁</button>
+    <button id="scrollTopBtn" type="button" class="scroll-top-btn" onclick="scrollToTop()" title="Subir arriba">▲</button>
 </div>
 
 <script type="module">
@@ -1325,6 +1325,14 @@
     const welcomeModal = document.getElementById('welcomeModal');
     const modalUserInput = document.getElementById('modalUserInput');
     const modalRoomInput = document.getElementById('modalRoomInput');
+
+    window.volverAnterior = function() {
+        if (window.history.length > 1) {
+            window.history.back();
+        } else {
+            window.location.href = 'index.html';
+        }
+    };
 
     function conectarSala(nombre, sala) {
         nombreUsuario = nombre.trim() || 'usuario_anonimo';
@@ -1543,7 +1551,6 @@
         const label = (payload.label || '').trim();
         const etiquetaSuffix = label ? ` — ${label}` : '';
 
-        // 1. GENÉRICO / DADOS LIBRES
         if (system === 'generic') {
             const sides = payload.sides || 6;
             const count = Math.min(50, Math.max(1, parseInt(payload.count, 10) || 1));
@@ -1575,7 +1582,6 @@
             return { system, sides, count, modifier: mod, targetValue: target, label, exprTexto, rolls, resumenHTML, canPush: false };
         }
 
-        // 2. D20 ASCENDENTE
         if (system === 'd20_asc') {
             const count = Math.min(20, Math.max(1, parseInt(payload.count, 10) || 1));
             const mod = Math.min(50, Math.max(-50, parseInt(payload.modifier, 10) || 0));
@@ -1619,7 +1625,6 @@
             return { system, sides: 20, count, modifier: mod, advMode, targetValue: cd, label, exprTexto, rolls, resumenHTML, canPush: false };
         }
 
-        // 3. DRAGONBANE (D20 AL REVÉS)
         if (system === 'dragonbane') {
             const advMode = payload.advMode || 'none';
             const target = parseInt(payload.targetValue, 10) || 0;
@@ -1656,7 +1661,6 @@
             return { system, sides: 20, count: 1, advMode, targetValue: target, label, exprTexto, rolls, resumenHTML, canPush: false };
         }
 
-        // 4. BRP (Estándar / CoC / Delta Green)
         if (system === 'brp') {
             const baseSkill = parseInt(payload.brpSkill, 10) || 0;
             const modPct = parseInt(payload.brpMod, 10) || 0;
@@ -1762,7 +1766,6 @@
             return { system, sides: 100, brpSkill: baseSkill, brpMod: modPct, brpSubSystem: subSystem, advMode, label, exprTexto, rolls, resumenHTML, canPush: false };
         }
 
-        // 5. HITOS (3d10 -> DEL MEDIO)
         if (system === 'hitos') {
             const attr = parseInt(payload.hitosAttr, 10) || 0;
             const skill = parseInt(payload.hitosSkill, 10) || 0;
@@ -1795,7 +1798,6 @@
             return { system, sides: 10, hitosAttr: attr, hitosSkill: skill, hitosMod: mod, hitosDiff: diff, label, exprTexto, rolls, resumenHTML, canPush: false };
         }
 
-        // 6. SAVAGE WORLDS
         if (system === 'savage') {
             const traitSides = payload.savageSides || 6;
             const hasWild = payload.swWildDie !== false && payload.swWildDie !== 'false';
@@ -1846,7 +1848,6 @@
             return { system, sides: traitSides, savageSides: traitSides, swWildDie: hasWild, swMod: mod, swTarget: target, label, exprTexto, rolls, resumenHTML, canPush: false };
         }
 
-        // 7. YEAR ZERO ENGINE (VAESEN)
         if (system === 'yze') {
             const pool = Math.min(30, Math.max(1, parseInt(payload.yzePool, 10) || 1));
             const lockOnesOnPush = payload.yzeStressLock === true || payload.yzeStressLock === 'true';
@@ -1893,7 +1894,6 @@
             return { system: 'yze', sides: 6, yzePool: rolls.length, yzeStressLock: lockOnesOnPush, isPush, canPush: !isPush, label, exprTexto, rolls, resumenHTML };
         }
 
-        // 8. 2D20 (MODIPHIUS)
         const pool = Math.min(5, Math.max(2, parseInt(payload.m2d20Pool, 10) || 2));
         const target = Math.min(20, Math.max(1, parseInt(payload.m2d20Target, 10) || 12));
         const critThreshold = Math.min(20, Math.max(1, parseInt(payload.m2d20Crit, 10) || 1));
