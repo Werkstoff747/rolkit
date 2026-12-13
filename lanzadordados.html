@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lanzador de Dados de Rol — Los viernes, Rol</title>
+    <title>Lanzador de Dados de Rol — DrRol</title>
 
     <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0REGNEJC1G"></script>
@@ -14,15 +14,15 @@
       gtag('config', 'G-0REGNEJC1G');
     </script>
     <!-- End Google Tag Manager -->
-
-    <!-- FAVICON UNIFICADO (LOS VIERNES, ROL) -->
-    <link rel="icon" type="image/png" href="../imagenes/dado_logo.png">
-
+    
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="./imagenes/rolkit_fav.png">
+    
     <!-- FUENTE -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
-
+    
     <style>
         /* =========================================================
             VARIABLES DE TEMA — SAGE & MIDNIGHT
@@ -238,16 +238,6 @@
             border-radius: 10px;
             text-align: center;
             transition: background 0.25s ease, border-color 0.25s ease;
-        }
-
-        .header-brand-tag {
-            font-family: 'Cinzel', serif;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 8px;
         }
 
         .header-banner-wrap {
@@ -479,7 +469,7 @@
             justify-content: flex-start;
             margin: 12px 0;
         }
-
+        
         .die-box {
             min-width: 44px;
             height: 44px;
@@ -895,17 +885,17 @@
 <div id="welcomeModal" class="modal-overlay">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-header">
-            <h2 id="modalTitle">Los viernes, Rol · Entrar a la Mesa</h2>
-            <p>Indica tu nombre de jugador o personaje y la sala de partida, o entra directamente como invitado.</p>
+            <h2 id="modalTitle">Entrar a la Mesa</h2>
+            <p>Indica tu nombre de jugador y la sala de partida, o entra directamente como invitado.</p>
         </div>
         <div class="modal-fields">
             <div class="input-group">
                 <label for="modalUserInput">Nombre de Jugador / Personaje:</label>
-                <input type="text" id="modalUserInput" maxlength="30" placeholder="Ej. Máster, Personaje...">
+                <input type="text" id="modalUserInput" maxlength="30" placeholder="Ej. Aragorn, Investigador...">
             </div>
             <div class="input-group">
                 <label for="modalRoomInput">Nombre de la Sala:</label>
-                <input type="text" id="modalRoomInput" maxlength="30" placeholder="viernesrol">
+                <input type="text" id="modalRoomInput" maxlength="30" placeholder="general">
             </div>
         </div>
         <div class="modal-actions">
@@ -918,12 +908,11 @@
 <div class="container">
     <header>
         <button id="themeToggleBtn" class="theme-btn-header" onclick="toggleTheme()" title="Cambiar Tema Día/Noche">🌙</button>
-        <div class="header-brand-tag">Los viernes, Rol</div>
-        <h1 class="cabecera-principal sr-only">Lanzador de Dados de Rol — Los viernes, Rol</h1>
+        <h1 class="cabecera-principal sr-only">Lanzador de Dados de Rol</h1>
         <div class="header-banner-wrap">
-            <img src="../imagenes/lanzadorDados.jpg" alt="Lanzador de Dados — Los viernes, Rol" class="header-banner-img" onerror="this.style.display='none'">
+            <img src="./imagenes/lanzadorDados.jpg" alt="Lanzador de Dados" class="header-banner-img">
         </div>
-        <p class="header-subtitle">Los viernes, Rol · Mesa compartida en tiempo real · d4, d6, d8, d10, d12, d20 y d100 (BRP)</p>
+        <p class="header-subtitle">Mesa compartida en tiempo real · d4, d6, d8, d10, d12, d20 y d100 (BRP)</p>
     </header>
 
     <div class="main-layout">
@@ -1004,8 +993,8 @@
         <!-- Barra lateral de chat con scroll adaptativo -->
         <div class="chat-sidebar">
             <div class="chat-header">
-                <span id="roomTitle">Sala: viernesrol</span>
-
+                <span id="roomTitle">Sala: general</span>
+                
                 <div class="header-top-row">
                     <div class="config-section">
                         <span>Tu Personaje / Nombre:</span>
@@ -1034,13 +1023,13 @@
     </div>
 
     <footer>
-        Los viernes, Rol &mdash; Partidas y Aventuras Presenciales
+        DrRol — Herramienta de mesa online
     </footer>
 </div>
 
 <!-- BOTONES FLOTANTES INFERIORES -->
 <div class="floating-btn-container">
-    <a href="../index.html" class="floating-action-btn" title="Volver al inicio (Los viernes, Rol)">
+    <a href="index.html" class="floating-action-btn" title="Volver al Inicio (Hub)">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle;">
             <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
         </svg>
@@ -1055,10 +1044,10 @@
 
     const firebaseConfig = {
         apiKey: "AIzaSyAtZTf5ggJx6z2_ZHBQNqD48neZehUPIEU",
-        authDomain: "viernesrol-chat.firebaseapp.com",
-        projectId: "viernesrol-chat",
-        databaseURL: "https://viernesrol-chat-default-rtdb.europe-west1.firebasedatabase.app",
-        storageBucket: "viernesrol-chat.firebasestorage.app",
+        authDomain: "drrol-chat.firebaseapp.com",
+        projectId: "drrol-chat",
+        databaseURL: "https://drrol-chat-default-rtdb.europe-west1.firebasedatabase.app",
+        storageBucket: "drrol-chat.firebasestorage.app",
         messagingSenderId: "946325258598",
         appId: "1:946325258598:web:ae69835cff355707fd88a7",
         measurementId: "G-0REGNEJC1G"
@@ -1073,8 +1062,8 @@
     const urlParams = new URLSearchParams(window.location.search);
     const salaUrl = urlParams.get('sala') ? urlParams.get('sala').toLowerCase().trim() : '';
 
-    let currentRoom = salaUrl || 'viernesrol';
-    let nombreUsuario = sessionStorage.getItem('viernes_rol_user') || 'usuario_anonimo';
+    let currentRoom = salaUrl || 'general';
+    let nombreUsuario = sessionStorage.getItem('drrol_rol_user') || 'usuario_anonimo';
     let activeRoomRef = null;
 
     const chatContainer = document.getElementById('chatMessages');
@@ -1084,15 +1073,15 @@
 
     function conectarSala(nombre, sala) {
         nombreUsuario = nombre.trim() || 'usuario_anonimo';
-        currentRoom = sala.toLowerCase().trim() || 'viernesrol';
+        currentRoom = sala.toLowerCase().trim() || 'general';
 
-        sessionStorage.setItem('viernes_rol_user', nombreUsuario);
+        sessionStorage.setItem('drrol_rol_user', nombreUsuario);
         document.getElementById('nombreInput').value = nombreUsuario;
         document.getElementById('roomInput').value = currentRoom;
         document.getElementById('roomTitle').textContent = `Sala: ${currentRoom}`;
 
         // Actualizar URL sin recargar página
-        const nuevaUrl = `lanzadordados.html?sala=${encodeURIComponent(currentRoom)}`;
+        const nuevaUrl = `tiradordados.html?sala=${encodeURIComponent(currentRoom)}`;
         window.history.replaceState({}, '', nuevaUrl);
 
         // Desconectar listener anterior si existía
@@ -1108,20 +1097,22 @@
     }
 
     // Inicializar valores del popup
-    if (sessionStorage.getItem('viernes_rol_user')) {
-        modalUserInput.value = sessionStorage.getItem('viernes_rol_user');
+    if (sessionStorage.getItem('drrol_rol_user')) {
+        modalUserInput.value = sessionStorage.getItem('drrol_rol_user');
     }
-    modalRoomInput.value = salaUrl || 'viernesrol';
+    if (salaUrl) {
+        modalRoomInput.value = salaUrl;
+    }
 
     window.confirmarEntradaModal = function() {
         const userVal = modalUserInput.value.trim() || 'usuario_anonimo';
-        const roomVal = modalRoomInput.value.toLowerCase().trim() || 'viernesrol';
+        const roomVal = modalRoomInput.value.toLowerCase().trim() || 'general';
         welcomeModal.classList.add('hidden');
         conectarSala(userVal, roomVal);
     };
 
     window.entrarComoInvitado = function() {
-        const roomVal = salaUrl || 'viernesrol';
+        const roomVal = salaUrl || 'general';
         welcomeModal.classList.add('hidden');
         conectarSala('usuario_anonimo', roomVal);
     };
@@ -1139,7 +1130,7 @@
         const nuevoNombre = document.getElementById('nombreInput').value.trim();
         if (nuevoNombre) {
             nombreUsuario = nuevoNombre;
-            sessionStorage.setItem('viernes_rol_user', nombreUsuario);
+            sessionStorage.setItem('drrol_rol_user', nombreUsuario);
             alert("¡Nombre actualizado correctamente!");
         }
     };
@@ -1163,7 +1154,7 @@
     };
 
     function initTheme() {
-        const savedTheme = localStorage.getItem('viernes-rol-theme');
+        const savedTheme = localStorage.getItem('drrol-theme');
         const themeBtn = document.getElementById('themeToggleBtn');
         if (savedTheme === 'light') {
             document.body.classList.add('light-mode');
@@ -1181,10 +1172,10 @@
 
         if (body.classList.contains('light-mode')) {
             themeBtn.textContent = '☀️';
-            localStorage.setItem('viernes-rol-theme', 'light');
+            localStorage.setItem('drrol-theme', 'light');
         } else {
             themeBtn.textContent = '🌙';
-            localStorage.setItem('viernes-rol-theme', 'dark');
+            localStorage.setItem('drrol-theme', 'dark');
         }
     };
 
@@ -1364,7 +1355,6 @@
             brpTarget: resultado.brpTarget,
             label: resultado.label,
             rolls: resultado.rolls,
-            total: resultado.total,
             isReroll: false,
             tiempo: horaActual
         });
@@ -1396,7 +1386,6 @@
             brpTarget: resultado.brpTarget,
             label: resultado.label,
             rolls: resultado.rolls,
-            total: resultado.total,
             isReroll: true,
             tiempo: horaActual
         });
