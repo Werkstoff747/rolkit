@@ -1089,7 +1089,7 @@
         document.getElementById('roomInput').value = currentRoom;
         document.getElementById('roomTitle').textContent = `Sala: ${currentRoom}`;
 
-        const nuevaUrl = `tiradordados.html?sala=${encodeURIComponent(currentRoom)}`;
+        const nuevaUrl = `lanzadordados.html?sala=${encodeURIComponent(currentRoom)}`;
         window.history.replaceState({}, '', nuevaUrl);
 
         if (activeRoomRef) {
